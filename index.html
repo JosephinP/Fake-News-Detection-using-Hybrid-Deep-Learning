@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Fake News Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+    <div class="card">
+        <h1>📰 Fake News Detection</h1>
+
+        <form action="/predict" method="post">
+            <textarea name="news" placeholder="Paste your news article here..." required>{{ article }}</textarea>
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result-card">
+            <h2 class="{% if 'Real' in prediction %}real{% else %}fake{% endif %}">
+                {{ prediction }}
+            </h2>
+            <p>Confidence Score</p>
+            <div class="confidence-bar">
+                <div class="confidence-fill" style="width: {{ confidence }}%;"></div>
+            </div>
+            <span class="confidence-text">{{ confidence }}%</span>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
